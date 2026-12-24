@@ -13,7 +13,11 @@ const option = name => { const index = process.argv.indexOf(`--${name}`); return
 const target = `${option('platform') || process.platform}-${option('arch') || process.arch}`
 const force = process.argv.includes('--force')
 const entry = pin.targets[target]
-if (!entry) throw new Error(`resources/uv.json 未配置 ${target}`)
+if (!entry) throw new Error(
+  `resources/uv.json 未配置 ${target}：没有适用于该平台的 uv 固定版本。` +
+  `已配置：${Object.keys(pin.targets).join(', ')}。` +
+  `如需支持该平台，请在 resources/uv.json 的 targets 中为 ${target} 填入 ` +
+  `https://github.com/astral-sh/uv/releases/tag/${pin.version} 对应的 asset 与 sha256。`)
 
 const name = target.startsWith('win32') ? 'uv.exe' : 'uv'
 const destination = path.join(root, 'resources/bin', target)
